@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "rl-car-racing-agent"
+version = "0.1.0"
+description = ""
+authors = ["carl-lange <carlantonlange@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "3.12.4"
+scipy = "^1.7.3"
+dm-tree = "^0.1.9"
+pillow = "^11.1.0"
+torch = "^2.5.1"
+autorom = { version = "^0.6.1", extras = ["accept-rom-license"] }
+matplotlib = "^3.9.2"
+stable-baselines3 = "^2.2"
+tensorboard = "^2.7.0"
+swig = "^4.3.0"
+gymnasium = {version = "^1.1.0", extras = ["box2d", "other"]}
+opencv-python = "^4.11.0.86"
+imageio = "^2.37.0"
+numpy = "^1.22.0"
+tqdm = "^4.62.3"
+black = "^25.1.0"
+
+[tool.black]
+line-length = 140
+target-version = ['py312']
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

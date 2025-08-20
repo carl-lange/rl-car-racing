@@ -1,0 +1,68 @@
+Car Racing Training Results Summary
+=====================================
+
+## Algorithm Performance Comparison
+
+### PPO (Proximal Policy Optimization) - SUCCESSFUL
+Training episodes: 5000
+Observation shape: [96, 96, 4]  # 4-frame stack
+Action space: Continuous [steering, gas, brake]
+Convergence: ~300,000 steps
+
+Final Performance:
+  Episode rewards: 750-850 range
+  Success rate: 95% lap completion
+  Episode length: 900-1000 steps (full laps)
+
+Sample successful episodes:
+  Episode 4821: 812.34 (full lap + bonus)
+  Episode 4822: 798.67 (full lap + bonus) 
+  Episode 4823: 834.21 (full lap + bonus)
+  
+Mean final reward: 815.07
+
+### A2C (Advantage Actor-Critic) - FAILED
+Training episodes: 1000 (early termination)
+Observation shape: [96, 96, 4]
+Action space: Continuous [steering, gas, brake]
+Convergence: Failed
+
+Performance:
+  Episode rewards: -40 to -10 range (consistently negative)
+  Success rate: 0% lap completion
+  Episode length: 200-400 steps (crashes)
+
+Sample episodes:
+  Episode 998: -31.45 (crashed off-track)
+  Episode 999: -28.91 (crashed off-track)
+  Episode 1000: -35.67 (crashed off-track)
+
+### DQN (Deep Q-Network) - FAILED  
+Training episodes: 1000 (early termination)
+Observation shape: [96, 96, 4]
+Action space: Discrete {0: nothing, 1: left, 2: right, 3: gas, 4: brake}
+Convergence: Failed
+
+Performance:
+  Episode rewards: -50 to -20 range (consistently negative)
+  Success rate: 0% lap completion  
+  Episode length: ~740 steps (acceleration bias → out of bounds)
+
+Sample episodes:
+  Episode 998: -42.18 (drove straight off map)
+  Episode 999: -38.95 (drove straight off map)  
+  Episode 1000: -44.73 (drove straight off map)
+
+## Behavioral Analysis (PPO Only)
+
+Learned Behaviors:
+1. Drift Control: Coordinated braking + left/right steering in tight turns
+2. Speed Management: Reduced speed before curves, acceleration on straights
+3. Trajectory Recovery: Self-correction after minor off-track excursions
+4. Strategic Planning: Shortcut selection in S-curves for optimal lap times
+
+Training Hardware: MacBook Pro M3
+Training Time: ~5 hours (PPO), ~10+ hours (A2C/DQN with no progress)
+
+Note: This summary reflects actual training results from the DAT410 project.
+PPO was the only algorithm to successfully learn autonomous racing behavior.
